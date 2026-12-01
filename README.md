@@ -38,10 +38,9 @@ headset, how many sessions you have and how well they cover different gaze angle
   and tick "Add python.exe to PATH" when installing. On Linux, use your distro's `python3`
   (on Debian/Ubuntu also `sudo apt install python3-venv`).
 - About **5 GB** of free disk space, mostly for PyTorch.
-- An **NVIDIA GPU** is strongly recommended. Training takes about 5 minutes on my RTX 5090,
-  which is the best case. On a mid-range or older card (an RTX 3050, say) expect it to take a
-  lot longer. I haven't measured how long. Without an NVIDIA GPU it runs on the CPU, which can
-  take an hour or more.
+- An **NVIDIA GPU** is strongly recommended. Depending on your GPU and how much calibration
+  data you have, training can take anywhere from about 5 minutes to an hour. Without an NVIDIA
+  GPU it runs on the CPU, which can take longer than that.
 
 ## How to use it
 
