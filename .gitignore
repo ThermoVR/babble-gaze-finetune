@@ -1,0 +1,9 @@
+.venv/
+archive/
+cache/
+output/
+__pycache__/
+*.onnx
+*.bin
+*.pt
+*.npz

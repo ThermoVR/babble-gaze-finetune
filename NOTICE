@@ -1,0 +1,17 @@
+babble-gaze-finetune
+====================
+
+This project is a Derivative Work of Project Babble's BabbleTrainer
+(https://github.com/Project-Babble/BabbleTrainer) and is distributed under the
+Babble Software Distribution License 1.0 (see LICENSE). Non-commercial use only.
+
+Files derived from BabbleTrainer:
+  - babble_capture.py   modified excerpt of trainer_distsampler.py (capture-file reading,
+                        frame alignment, corruption detection). Changes are listed in its header.
+  - babble_model.py     re-implements the eye-model layout and image preprocessing used by
+                        BabbleTrainer / Baballonia so existing models can be loaded and fine-tuned.
+
+All other files are original to this project and are released under the same license.
+
+This project is not affiliated with or endorsed by Project Babble.
+No Project Babble model weights or user capture data are included in this repository.
