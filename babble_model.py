@@ -16,7 +16,9 @@ import torch.nn.functional as F
 GOOD = 1 << 30
 GAZE = 1 << 0
 WIDTHS = (28, 42, 63, 94, 141, 212)
-BABBLE_DIR = os.path.expandvars(r"%APPDATA%\ProjectBabble")
+# .NET ApplicationData folder: %APPDATA% on Windows, $XDG_CONFIG_HOME or ~/.config on Linux
+BABBLE_DIR = os.path.join(os.environ.get("APPDATA") or os.environ.get("XDG_CONFIG_HOME")
+                          or os.path.expanduser("~/.config"), "ProjectBabble")
 MODELS_DIR = os.path.join(BABBLE_DIR, "Models")
 CAPTURE_DIR = os.path.join(BABBLE_DIR, "ModelData")
 SETTINGS = os.path.join(BABBLE_DIR, "ApplicationData", "LocalSettings.json")

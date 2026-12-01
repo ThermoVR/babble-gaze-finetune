@@ -3,7 +3,7 @@
 Improve your **Baballonia (Project Babble) eye-tracking gaze accuracy** by fine-tuning your own
 eye model on *all* of your calibration captures instead of just the latest one.
 
-> By **ThermoVR**. Unofficial community tool, not affiliated with Project Babble. Windows only.
+> By **ThermoVR**. Unofficial community tool, not affiliated with Project Babble. Windows and Linux.
 > Non-commercial use only. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ## Why this helps
@@ -28,9 +28,10 @@ different gaze angles.
 
 ## Requirements
 
-- Windows with **Baballonia** installed, and at least one completed eye calibration.
-- **Python 3.10 or newer** from [python.org](https://www.python.org/downloads/).
-  Tick "Add python.exe to PATH" when installing.
+- Windows or Linux with **Baballonia** installed, and at least one completed eye calibration.
+- **Python 3.10 or newer**. On Windows, get it from [python.org](https://www.python.org/downloads/)
+  and tick "Add python.exe to PATH" when installing. On Linux, use your distro's `python3`
+  (on Debian/Ubuntu also `sudo apt install python3-venv`).
 - About **5 GB** of free disk space, mostly for PyTorch.
 - An **NVIDIA GPU** is strongly recommended, and training takes about 5 minutes on one.
   Without one it runs on the CPU and can take an hour or more.
@@ -46,6 +47,19 @@ different gaze angles.
    `tuned_temporal_eye_tracking_CUSTOM-multisession_<date>.onnx`. Test it in VR.
    - A laser-eye avatar toggle makes gaze drift easy to see.
    - To go back, select your previous model again. Nothing was deleted.
+
+### On Linux
+
+Same steps, using the `.sh` scripts from a terminal in the extracted folder:
+
+```
+bash setup.sh            # once
+bash train.sh            # back up captures, train, install if better
+bash backup_captures.sh  # after every calibration
+```
+
+Wherever this README says `.venv\Scripts\python`, use `.venv/bin/python` instead. The tool
+looks for Baballonia's data in `~/.config/ProjectBabble` (or `$XDG_CONFIG_HOME/ProjectBabble`).
 
 ### Getting better results over time
 

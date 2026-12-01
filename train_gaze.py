@@ -64,12 +64,12 @@ for b in bins:
     if h not in seen:
         seen.add(h); files.append((b, h))
 if not files:
-    die("No capture .bin files found. Calibrate in Baballonia, then run backup_captures.bat.")
+    die("No capture .bin files found. Calibrate in Baballonia, then run backup_captures (.bat on Windows, .sh on Linux).")
 days = {time.strftime("%Y-%m-%d", time.localtime(os.path.getmtime(b))) for b, _ in files}
 print(f"captures from {len(days)} different day(s): {', '.join(sorted(days))}")
 if len(days) < 2:
     print("  NOTE: all captures look like one calibration session. The biggest gains come from combining\n"
-          "  several sessions; run backup_captures.bat after each future calibration and retrain.")
+          "  several sessions; run backup_captures after each future calibration and retrain.")
 
 cache_dir = os.path.join(HERE, "cache"); os.makedirs(cache_dir, exist_ok=True)
 Ls, Rs, H, Y, S, src, isval, names, off = [], [], [], [], [], [], [], [], 0

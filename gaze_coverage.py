@@ -25,7 +25,8 @@ def grid(pts, lo=-45, hi=45, step=10):
     for i in range(n): print(f"pitch{edges[i]:>4} "+"".join(f"{c:>6}" for c in g[i]))
     print(f"  outside +/-45 (clipped in training): {out}")
 paths=[]
-for a in (sys.argv[1:] or [os.path.expandvars(r"%APPDATA%\ProjectBabble\ModelData")]): paths+= sorted(glob.glob(os.path.join(a,'*.bin'))) if os.path.isdir(a) else [a]
+APPDATA=os.environ.get("APPDATA") or os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")  # same as babble_model.py
+for a in (sys.argv[1:] or [os.path.join(APPDATA,"ProjectBabble","ModelData")]): paths+= sorted(glob.glob(os.path.join(a,'*.bin'))) if os.path.isdir(a) else [a]
 allL=[]; allR=[]
 for p in paths:
     r=scan(p); g=[v for v in r if v[19]&GOOD and v[19]&GAZE]
