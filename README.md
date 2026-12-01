@@ -1,30 +1,35 @@
 # babble-gaze-finetune
 
-Improve your **Baballonia (Project Babble) eye-tracking gaze accuracy** by fine-tuning your own
-eye model on *all* of your calibration captures instead of just the latest one.
+An experiment to improve **Baballonia (Project Babble) eye-tracking gaze accuracy** by
+fine-tuning your own eye model on *all* of your calibration captures instead of just the latest one.
 
 > By **ThermoVR**. Unofficial community tool, not affiliated with Project Babble. Windows only.
 > Non-commercial use only. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+>
+> This is a personal project, mostly written with AI assistance and only tested on my own
+> setup. It may not help you, and it may not work with your Baballonia version at all.
+> Suggestions and bug reports are welcome, but no promises.
 
-## Why this helps
+## Why it might help
 
-Baballonia's built-in trainer only sees your most recent calibration (`user_cal.bin`), so the
-model learns one exact headset fit. Put the headset on a little differently and gaze can drift,
-especially toward the edges and corners.
+As far as I can tell, Baballonia's built-in trainer only uses your most recent calibration
+(`user_cal.bin`), so the model may only learn one exact headset fit. When I put my headset on
+a little differently, gaze drifted, especially toward the edges and corners.
 
 Baballonia keeps capture files from earlier calibrations, and this tool saves more of them over time.
-It then fine-tunes the model you already have on all of them, so it learns to handle several
-headset fits. It also:
+It then fine-tunes the model you already have on all of them, in the hope that it handles
+several headset fits better. It also:
 
-- gives extra weight to rare gaze angles (edges and corners), where drift is usually worst;
-- keeps your blink/eyelid output the same as before;
-- measures gaze error on held-out data, before and after, and **only installs the new model if
-  it's better**;
+- gives extra weight to rare gaze angles (edges and corners), where drift was worst for me;
+- tries to keep your blink/eyelid output the same as before;
+- measures gaze error on held-out data, before and after, and only installs the new model if
+  that error went down;
 - never deletes or overwrites your existing models or settings.
 
-On the author's setup (two calibration sessions), held-out gaze error went from about 11° to
-about 3.8°. Your results will depend on how many sessions you have and how well they cover
-different gaze angles.
+On my setup (two calibration sessions), held-out gaze error went from about 11° to about 3.8°.
+That's one person's result, and those numbers are optimistic (see
+[Reading the report](#reading-the-report)). Yours could be very different, depending on your
+headset, how many sessions you have and how well they cover different gaze angles.
 
 ## Requirements
 
@@ -32,8 +37,10 @@ different gaze angles.
 - **Python 3.10 or newer** from [python.org](https://www.python.org/downloads/).
   Tick "Add python.exe to PATH" when installing.
 - About **5 GB** of free disk space, mostly for PyTorch.
-- An **NVIDIA GPU** is strongly recommended, and training takes about 5 minutes on one.
-  Without one it runs on the CPU and can take an hour or more.
+- An **NVIDIA GPU** is strongly recommended. Training takes about 5 minutes on my RTX 5090,
+  which is the best case. On a mid-range or older card (an RTX 3050, say) expect it to take a
+  lot longer. I haven't measured how long. Without an NVIDIA GPU it runs on the CPU, which can
+  take an hour or more.
 
 ## How to use it
 
@@ -47,9 +54,10 @@ different gaze angles.
    - A laser-eye avatar toggle makes gaze drift easy to see.
    - To go back, select your previous model again. Nothing was deleted.
 
-### Getting better results over time
+### Collecting more data
 
-The more calibration sessions it learns from, the better it handles different headset fits:
+My expectation is that more calibration sessions help it handle different headset fits, though
+I've only tried it with two:
 
 1. Run **`backup_captures.bat` right after every calibration.** Baballonia overwrites its capture
    files at each calibration. The backup skips captures that are already saved.
@@ -92,9 +100,11 @@ somewhat optimistic. Testing in-headset is the real check.
   eye-model design than the one this tool was built for, so it stops rather than produce a
   broken model.
 - **"Too few gaze-labelled samples"**: do a full eye calibration in Baballonia first.
-- **"NOT better than your current one"**: usually means you only have one session. Collect
-  another calibration, back it up, and retrain.
-- **Training is very slow**: you're on CPU. Try `--steps 1000` for a quicker, smaller improvement.
+- **"NOT better than your current one"**: my guess is this mostly happens with only one
+  session. Collect another calibration, back it up, and retrain. It's also possible this tool
+  just doesn't help your setup.
+- **Training is very slow**: you're on CPU or a slower GPU. Try `--steps 1000` for a quicker,
+  probably smaller improvement.
 
 ## Privacy
 
